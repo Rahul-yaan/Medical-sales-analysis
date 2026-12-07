@@ -1,205 +1,291 @@
-# Medicine Sales Analysis
+<div align="center">
 
-## Created & Analyzed by Saddam Ansari @Aspiring Data Analyst [Linkedin](https://www.linkedin.com/in/saddam-ansari-dataanalyst/)
-### Live Dashboard at Novypro [Live_link_Novypro](https://project.novypro.com/KnF4wU)
+# 💊 Medicine Sales Analysis
 
-#
+### An interactive Power BI dashboard built on 15,437 medicine sales from 2022–2023
 
-## Project Objective
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?style=for-the-badge)
+![DAX](https://img.shields.io/badge/DAX-Measures-8A2BE2?style=for-the-badge)
+![Data](https://img.shields.io/badge/Data-5%20CSV%20tables-C2187A?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Complete-2EA043?style=for-the-badge)
 
-The primary objective of this project is to develop a comprehensive and visually appealing Power BI dashboard that analyzes the medicine sales data for the entire year of 2023. 
+**[🔴 Live dashboard](https://project.novypro.com/KnF4wU)** &nbsp;·&nbsp;
+**[📄 PDF report](Drug%20Sales%20Analysis%20Dashboard.pdf)** &nbsp;·&nbsp;
+**[🎞 Presentation](Medicine%20Sales%20Analysis%20%E2%80%94%20Project%20Presentation.pdf)** &nbsp;·&nbsp;
+**[💼 LinkedIn](https://www.linkedin.com/in/saddam-ansari-dataanalyst/)** &nbsp;·&nbsp;
+**[🗂 Portfolio](https://www.novypro.com/profile_projects/saddamansari)**
 
-This initiative has been undertaken in response to stakeholders' requests to gain a clear understanding of sales performance. By transforming raw data into actionable insights, the dashboard aims to assist stakeholders in making informed strategic decisions for future planning.
+<img src="https://github.com/user-saddam123/Medicine-Sales-Analysis/assets/123800896/da7d57ff-84c2-418a-b797-bbd2a9aacc1b" alt="Overview page of the Drug Sales dashboard" width="900">
 
-#
+</div>
 
-## Dataset Overview
-This project involves analyzing medicine sales data using **three provided CSV files**. Each file represents a different aspect of the dataset: **customers**, **drugs**, and **sales transactions**. 
+---
 
+## 📌 At a glance
 
-Below is a detailed description of each table, including the data types and brief descriptions of each column.
+| 💰 Revenue | 📈 Profit | 🎯 Margin | 📦 Units sold | 🧾 Transactions | 👥 Customers |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| **$64.7M** | **$53.0M** | **81.9%** | **244,665** | **15,437** | **200** |
 
-### 1. Customer Table
-The Customer Table contains information about the customers who purchase medicines.
+<sub>Figures cover sales dated 2022–2023, the same scope as the dashboard. 2023 alone is $61.7M, or 95% of revenue.</sub>
 
-|Column	| Data Type	|Description|
-|--|--|--|
-|CustomerID|	Integer	|Unique identifier for each customer|
-|FirstName|	String|	First name of the customer|
-|LastName	|String	|Last name of the customer|
-|Age	|Integer	|Age of the customer|
-|Gender|	String|	Gender of the customer|
-|Country|	String|	Country where the customer resides|
-|OtherCustomerInfo|	String	|Additional information about the customer (e.g., Frequent Buyer, New Customer)|
+## 📑 Contents
 
-### 2. Drugs Lookup Table
-The Drugs Lookup Table contains information about the medicines available for sale.
+- [Objective](#-objective)
+- [Key insights](#-key-insights)
+- [Dashboard tour](#-dashboard-tour)
+- [Dataset and data model](#-dataset-and-data-model)
+- [Data quality notes](#-data-quality-notes)
+- [Tools and techniques](#-tools-and-techniques)
+- [Repository structure](#-repository-structure)
+- [How to explore](#-how-to-explore)
+- [About the author](#-about-the-author)
 
-|Column	|Data Type|	Description|
-|--|--|--|
-|DrugID	|Integer	|Unique identifier for each drug|
-|RegulatoryComplianceID	|Integer	|Identifier for regulatory compliance category|
-|DrugName	|String|	Name of the drug|
-|UnitSalesPrice	|Float|	Sales price per unit of the drug|
-|CostOfProduction	|Float	|Production cost per unit of the drug|
-|Treats	|String	|Description of what the drug treats|
+---
 
-### 3. Sales Transactions Table
-The Sales Transactions Table records each sale made, including details of the drug sold and the customer who bought it.
+## 🎯 Objective
 
-|Column|	Data Type	|Description|
-|--|--|--|
-|SaleID	|Integer|	Unique identifier for each sale|
-|DrugID|	Integer	|Identifier for the drug sold|
-|CustomerID|	Integer	|Identifier for the customer who bought the drug|
-|UnitsSold	|Integer	|Number of units sold in the transaction|
-|SaleDate|	Date	|Date of the sale|
-|BuyerType	|String	|Type of buyer (e.g., Seller, User)|
+Stakeholders asked for a clear picture of medicine sales performance so they could plan the next year.
 
-### Summary
- * **Customer Table**: Provides demographic and additional information about each customer.
- * **Drugs Lookup Table**: Contains details about each drug, including pricing and regulatory information.
- * ***Sales Transactions Table**: Records details of each sale, including the drug sold, the customer, and the transaction specifics.
+The goal was to turn raw sales data into a **three-page Power BI report** that answers one question: **where do revenue and profit come from?** That breaks down into which drugs, which customers, which countries and which months.
 
-#
+---
 
-## Dashboard Overview
-Based on the project objective, I have developed a comprehensive Power BI dashboard report consisting of three pages, each serving a distinct purpose to provide valuable insights from the medicine sales data.
+## 💡 Key insights
 
-#### 1. Overview Page:
-This page offers a high-level view of overall sales, showcasing various aspects such as total sales, revenue, and key performance indicators. It includes visualizations like bar charts and summary cards to present an intuitive and informative snapshot of the sales performance.
+| | Insight | The numbers |
+|:--:|---|---|
+| 💊 | **Five drugs earn almost a quarter of revenue** | Lisinopril ($3.22M), Doxycycline, Ergocalciferol, Clonazepam and Ezetimibe bring in $15.0M, or 23.3% of revenue. |
+| 📉 | **High volume doesn't mean high profit** | Hydrochlorothiazide is a top-5 seller by units but keeps only **6.5%** of each sale. Montelukast keeps 8.3%. The average is 81.9%. |
+| 👵 | **Customers aged 51+ drive the business** | They bring **52.9%** of revenue, more than every other age group combined. |
+| 🏪 | **Resellers buy in bulk** | Sellers make 26% of transactions but bring **87.8%** of revenue: about 53 units per order, against 2.6 for end users. |
+| 🌍 | **Two countries bring in two-thirds** | Canada (44.7%) and Australia (21.2%) make up **65.9%**. Revenue tracks customer count, so growth means more customers, not bigger orders. |
+| 📅 | **2023 was steady, not seasonal** | Every month landed between $4.2M and $5.8M. July was the peak, February the low, and Q3 the best quarter ($16.1M). |
+| ⚠️ | **Nearly half of revenue carries compliance risk** | **45.8%** comes from drugs marked *Non-Compliant* by the EMA (28.5%) or *Pending Review* by Health Canada (17.3%). The compliance table ships with the data but isn't on the dashboard. |
 
-#### 2. Customers and Demographics Page:
-The second page focuses on customer-related insights and demographic analysis. It displays detailed information about customer segments and demographic distribution. 
+### ✅ Recommendations
 
-#### 3. Trend Analysis Page:
-The final page is dedicated to trend analysis, highlighting different trends in sales and revenue over time. It includes line charts, trend lines, and time-series analyses to illustrate sales performance and revenue growth patterns. This page helps stakeholders identify seasonal variations, growth trends, and other temporal insights.
-
-#
-
-## Detailed Insights Explanation:
-
-### Page-One:
-![Screenshot 2024-06-01 073237](https://github.com/user-saddam123/Medicine-Sales-Analysis/assets/123800896/da7d57ff-84c2-418a-b797-bbd2a9aacc1b)
-
-
-This page provides a comprehensive overview of the overall sales performance, designed to give stakeholders a clear and detailed understanding of key metrics and trends. The page is structured as follows:
-
-#### Top KPIs Section:
-At the top of the page, five key performance indicators (KPIs) are displayed. These KPIs are dynamically filtered based on the selected month, providing a quick snapshot of the following metrics:
-
- * **Quantity Sold**: Comparison between the current month and the previous month, along with the growth percentage.
- * **Cost of Goods Sold (COGS)**: Monthly comparison and growth percentage.
- * **Revenue:** Monthly comparison and growth percentage.
- * **Profit:** Monthly comparison and growth percentage.
-
-These KPIs help in monitoring monthly performance and identifying trends at a glance.
-
-#### Top and Bottom Drugs Bar Chart:
-Below the KPIs, a bar chart is presented to display the top and bottom performing drugs. The drugs can be viewed based on various metrics, such as:
- * Transactions: Number of transactions for each drug.
- * Profit: Profit generated by each drug.
- * Revenue: Revenue generated by each drug.
- * Units Sold: Number of units sold for each drug.
-
-This chart helps in identifying which drugs are performing well and which ones need attention.
-
-#### Top and Bottom Customers Bar Chart:
-Similar to the drugs chart, there is a bar chart for customers, showing the top and bottom customers based on:
- * Transactions: Number of transactions made by each customer.
- * Profit: Profit generated from each customer.
- * Revenue: Revenue generated from each customer.
- * Units Sold: Number of units sold to each customer.
-
-This analysis helps in understanding customer behavior and identifying key customer segments.
-
-**For a detailed understanding and interactive experience, visit the live dashboard.**
-
-#
-
-### Page-Two
-![Screenshot 2024-06-01 073354](https://github.com/user-saddam123/Medicine-Sales-Analysis/assets/123800896/42c9ddc0-12cf-4ab5-9796-af5591932e0e)
-
-This page provides in-depth insights into customer demographics and their contribution to sales and revenue. The layout and visualizations are designed to help stakeholders understand customer behavior and demographic trends effectively. The key elements of this page are:
-
-#### Key Performance Indicators (KPIs):
-Important KPIs are displayed at the top, offering a quick overview of customer-related metrics:
-
- * Total Customers: The total number of unique customers.
- * Average Revenue per Customer: The average revenue generated per customer.
- * Total Revenue: The total revenue generated.
-
-#### Sales by Country Map Chart:
- * A map chart is provided to display sales distribution by country.
- * Users can interact with this chart to view detailed sales data for each country by using the provided bookmarks.
-
-#### Revenue by Gender Doughnut Chart:
- * This chart shows the percentage of revenue contributed by each gender.
- * It helps in understanding gender-wise revenue distribution and identifying key customer segments.
-
-#### Revenue by Buyer Type:
- * A visual representation of revenue generated from different types of buyers (Sellers vs. Users).
- * This helps in determining the contribution of each buyer type to the overall revenue.
-
-#### Revenue by Age Group:
- * A visualization that displays revenue distribution across different age groups.
- * This provides insights into which age groups are the most profitable and helps in targeted marketing efforts.
-
-#
-
-### Page Three:
-![Screenshot 2024-06-01 073421](https://github.com/user-saddam123/Medicine-Sales-Analysis/assets/123800896/7abd6c3f-3bda-4f56-b814-14b79902ead5)
-
-The third page of the dashboard focuses on analyzing various sales and revenue trends over different time periods. This page is essential for understanding how sales performance changes over time and identifying patterns that can inform future strategies. The key components of this page are:
-
-#### Key Performance Indicator (KPI):
- * **Total Transactions**: A KPI at the top of the page showing the total number of transactions.
-
-#### Revenue by Year Line Chart:
- * A line chart that displays the revenue on a yearly basis.
- * This visualization helps in understanding the annual revenue trends.
-
-#### Revenue by Quarter Line Chart:
- * Another line chart that shows the revenue broken down by quarters.
- * It provides insights into quarterly revenue performance, helping to identify seasonal trends.
-
-#### Revenue by Month Line Chart:
- * This line chart illustrates the monthly revenue.
- * It helps in tracking the revenue performance on a month-to-month basis.
-
-#### Monthly Growth Percentage:
- * A visual representation of the percentage growth from the previous month to the current month.
- * This metric is crucial for understanding the monthly growth rate and identifying any significant changes in revenue.
-
-#### Weekly Trend by Medicine Sales:
- * This visualization shows the sales trends of the top 5 drugs on a weekly (day-wise) basis.
- * It helps in identifying which medicines are sold the most on specific days of the week.
-
-For a detailed understanding and interactive experience, please visit the live dashboard.
-
-#
-
-
-**This project is the result of over 7-10 days of hard work, and I invite you to 👍 like, share, and connect with me on [LinkedIn](https://www.linkedin.com/in/saddam-ansari-dataanalyst/).**
-
-I hope scrolling through this project provides you with insightful understanding.
-
-Thank you for taking the time to view my project.
-
-#
-
-## How you can help me:
-
-I've successfully completed over **65 Power BI projects**, all showcased in my [Novypro portfolio](https://www.novypro.com/profile_projects/saddamansari). You're all invited to visit my portfolio and explore these amazing projects!
-
-**Additionally, I'm currently seeking internship or entry-level opportunities. If you have any opportunities available or need a freelance Power BI project completed, please connect with me on LinkedIn.**
-
-Looking forward to connecting with you all!
-
-#
-
-### Created and Presented by-
-
-Saddam Ansari @Aspiring Data Analyst [LinkedIn](https://www.linkedin.com/in/saddam-ansari-dataanalyst/)
-
-Location: India
+1. **Clear the compliance backlog first.** It puts almost half of revenue at risk.
+2. **Reprice or drop thin-margin drugs** such as Hydrochlorothiazide and Montelukast.
+3. **Grow beyond Canada and Australia** by winning customers in Europe and the US.
+4. **Protect the core segments:** resellers and customers aged 51+.
+5. **Fix the data** before the next cycle (see [Data quality notes](#-data-quality-notes)).
+
+---
+
+## 📊 Dashboard tour
+
+The report has three pages. A side rail of icon buttons moves between them, and each page has its own filters.
+
+### 1️⃣ Overview: *Which drugs and customers lead or lag?*
+
+<img src="https://github.com/user-saddam123/Medicine-Sales-Analysis/assets/123800896/da7d57ff-84c2-418a-b797-bbd2a9aacc1b" alt="Overview page" width="800">
+
+- **Five KPI cards** for quantity, COGS, revenue, profit and profit margin. Each shows the selected month, the previous month and the % change.
+- **Top/Bottom drugs chart** with a slider that picks *N*, and buttons that re-rank by transactions, profit, revenue or units sold.
+- **Top/Bottom customers chart** with its own toggle. A callout above each chart gives that group's share of all units sold.
+
+### 2️⃣ Customers: *Who buys, and where?*
+
+<img src="https://github.com/user-saddam123/Medicine-Sales-Analysis/assets/123800896/42c9ddc0-12cf-4ab5-9796-af5591932e0e" alt="Customer insights page" width="800">
+
+- **KPIs:** total customers, average revenue per customer and total revenue.
+- **Revenue by country**, shown as a map or a chart through a bookmark toggle.
+- **Revenue by gender** (donuts), **by buyer type** (Seller vs User) and **by age group** (columns).
+
+### 3️⃣ Trends: *When do sales happen?*
+
+<img src="https://github.com/user-saddam123/Medicine-Sales-Analysis/assets/123800896/7abd6c3f-3bda-4f56-b814-14b79902ead5" alt="Trend analysis page" width="800">
+
+- **KPIs:** total transactions and total revenue.
+- **Revenue by year, quarter and month** as area and line charts.
+- **Month-over-month % change** as positive and negative bars.
+- **Weekday heatmap** of revenue for the top five drugs, coloured from lowest to highest.
+
+> 👉 For the full interactive experience, open the **[live dashboard](https://project.novypro.com/KnF4wU)**.
+
+---
+
+## 📦 Dataset and data model
+
+Five CSV files in [`Drug Dashboard Resources/`](Drug%20Dashboard%20Resources) form a star schema. The sales table is the fact table.
+
+| File | Rows | What it holds |
+|---|--:|---|
+| `FactTable.csv` | 16,314 | One row per sale: drug, customer, units, date and buyer type |
+| `CustomerTable.csv` | 200 | Customer age, gender, country and type (Frequent, New, Preferred) |
+| `DrugLookup.csv` | 40 | Drug name, unit price, production cost and compliance ID |
+| `RegulatoryCompliance.csv` | 5 | Compliance status and regulator (FDA, EMA, Health Canada, TGA, MHRA) |
+| `MonthlyTargets.csv` | 50 | A revenue target for each month from Jan 2022 to Feb 2026 |
+
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ SALES : buys
+    DRUG ||--o{ SALES : "sold in"
+    COMPLIANCE ||--o{ DRUG : classifies
+    MONTHLY_TARGET ||..o{ SALES : "by month"
+
+    SALES {
+        int SaleID PK
+        int DrugID FK
+        int CustomerID FK
+        int UnitsSold
+        date SaleDate
+        string BuyerType
+    }
+    CUSTOMER {
+        int CustomerID PK
+        string FirstName
+        string LastName
+        int Age
+        string Gender
+        string Country
+        string OtherCustomerInfo
+    }
+    DRUG {
+        int DrugID PK
+        int RegulatoryComplianceID FK
+        string DrugName
+        float UnitSalesPrice
+        float CostOfProduction
+        string Treats
+    }
+    COMPLIANCE {
+        int RegulatoryComplianceID PK
+        string ComplianceStatus
+        string RegulatoryBody
+        string ComplianceDetails
+    }
+    MONTHLY_TARGET {
+        date Date PK
+        float MonthlyTarget
+    }
+```
+
+### 🧮 Core measures
+
+| Measure | Formula |
+|---|---|
+| Revenue | `UnitsSold × UnitSalesPrice` |
+| COGS | `UnitsSold × CostOfProduction` |
+| Profit | `Revenue − COGS` |
+| Profit margin | `Profit ÷ Revenue` |
+| MoM change | `(This month − Last month) ÷ Last month` |
+
+<details>
+<summary><b>📋 Column reference for every table</b> (click to expand)</summary>
+
+#### FactTable (sales)
+| Column | Type | Description |
+|---|---|---|
+| SaleID | Integer | Unique ID for each sale |
+| DrugID | Integer | Drug sold (links to DrugLookup) |
+| CustomerID | Integer | Customer who bought it (links to CustomerTable) |
+| UnitsSold | Integer | Units sold in the transaction |
+| SaleDate | Date | Date of the sale |
+| BuyerType | String | `Seller` (reseller) or `User` (end user) |
+
+#### CustomerTable
+| Column | Type | Description |
+|---|---|---|
+| CustomerID | Integer | Unique ID for each customer |
+| FirstName | String | First name |
+| LastName | String | Last name |
+| Age | Integer | Age in years |
+| Gender | String | Male, Female or Other |
+| Country | String | Australia, Canada, France, Germany, United Kingdom or United States |
+| OtherCustomerInfo | String | Frequent Buyer, New Customer or Preferred Customer |
+
+#### DrugLookup
+| Column | Type | Description |
+|---|---|---|
+| DrugID | Integer | Unique ID for each drug |
+| RegulatoryComplianceID | Integer | Compliance category (links to RegulatoryCompliance) |
+| DrugName | String | Name of the drug |
+| UnitSalesPrice | Float | Sale price per unit |
+| CostOfProduction | Float | Production cost per unit |
+| Treats | String | What the drug treats |
+
+#### RegulatoryCompliance
+| Column | Type | Description |
+|---|---|---|
+| RegulatoryComplianceID | Integer | Unique ID for each category |
+| ComplianceStatus | String | Compliant, Non-Compliant, Pending Review, Compliant with Conditions or Not Applicable |
+| RegulatoryBody | String | FDA, EMA, Health Canada, TGA or MHRA |
+| ComplianceDetails | String | Short note on the status |
+
+#### MonthlyTargets
+| Column | Type | Description |
+|---|---|---|
+| Date | Date | First day of the month |
+| MonthlyTarget | Float | Revenue target for that month |
+
+</details>
+
+---
+
+## 🧪 Data quality notes
+
+Checks on the raw CSVs turned up a few things to keep in mind:
+
+- 🎯 **Targets are actual sales plus 10%.** Every month lands at exactly 90.9% of target, so the targets can't be used to judge performance.
+- 👥 **Customer names repeat.** 198 of 200 customers share a full name with someone else. Rank customers by `CustomerID`, not by name.
+- 💊 **Lisinopril appears twice** (IDs 8 and 21) at different prices ($431.44 and $182.87).
+- 📆 **2022 holds one sale per day** (365 in all), so the jump from $3.0M in 2022 to $61.7M in 2023 reflects a gap in the data, not real growth.
+- 🗓 **877 sales are dated 2024 to Feb 2026.** They fall outside the dashboard's 2022–2023 scope.
+
+---
+
+## 🧰 Tools and techniques
+
+| Tool | Used for |
+|---|---|
+| **Power BI Desktop** | Data model, report design and interactivity |
+| **DAX** | Revenue, COGS, profit, margin, month-over-month and Top N measures |
+| **Bookmarks and buttons** | Top/Bottom toggles, metric switcher, map/chart toggle and page navigation |
+| **Numeric parameter (slider)** | Picking how many drugs or customers to show |
+| **Conditional formatting** | Weekday heatmap and coloured up and down variance arrows |
+| **Novypro** | Publishing the live, shareable dashboard |
+
+---
+
+## 📁 Repository structure
+
+```
+📦 Medicine-Sales-Analysis
+ ┣ 📂 Drug Dashboard Resources
+ ┃ ┣ 📄 CustomerTable.csv
+ ┃ ┣ 📄 DrugLookup.csv
+ ┃ ┣ 📄 FactTable.csv
+ ┃ ┣ 📄 MonthlyTargets.csv
+ ┃ ┗ 📄 RegulatoryCompliance.csv
+ ┣ 📄 Drug Sales Analysis Dashboard.pdf
+ ┣ 📄 Medicine Sales Analysis — Project Presentation.pdf
+ ┗ 📄 README.md
+```
+
+---
+
+## 🚀 How to explore
+
+1. **Click around the live report** on [Novypro](https://project.novypro.com/KnF4wU). This is the best way to see the filters and toggles.
+2. **Skim the static version** in [`Drug Sales Analysis Dashboard.pdf`](Drug%20Sales%20Analysis%20Dashboard.pdf), or read the findings as a 15-slide [presentation](Medicine%20Sales%20Analysis%20%E2%80%94%20Project%20Presentation.pdf).
+3. **Rebuild it yourself:** load the five CSVs into Power BI, Excel or Python and use the [core measures](#-core-measures) above.
+
+> ℹ️ The `.pbix` file has been removed from this repository. The live link and the PDF show the finished report.
+
+---
+
+## 👋 About the author
+
+**Saddam Ansari**, Data Analyst · 📍 India
+
+I've built **65+ Power BI projects**, all in my [Novypro portfolio](https://www.novypro.com/profile_projects/saddamansari). This one took 7–10 days, from data model to final design.
+
+🤝 **Open to internships, entry-level data roles and freelance Power BI work.** Let's connect on [LinkedIn](https://www.linkedin.com/in/saddam-ansari-dataanalyst/).
+
+<div align="center">
+
+⭐ **If this project helped or inspired you, please star the repo!** ⭐
+
+</div>
